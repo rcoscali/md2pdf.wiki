@@ -23,7 +23,6 @@ standard library.
 | [[Cache-and-engine]] | The pinned WeasyPrint and the render cache |
 | [[Packages]] | The signed apt and dnf repositories, and how to verify them |
 | [[Troubleshooting]] | What to check when a block stays as code |
-| [[Publishing]] | How these pages reach the wiki and this PDF |
 
 ## Where the rest is documented
 

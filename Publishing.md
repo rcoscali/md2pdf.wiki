@@ -54,36 +54,6 @@ Review the result before pushing: `pdftoppm -png` renders every page, and a
 table's last column is what usually goes wrong. `pdftotext -bbox` gives the
 right edge of every word, to compare with the page width.
 
-## The wiki, and why it needs a token
-
-A GitHub wiki is a git repository of its own, `<repo>.wiki.git`, and
-`GITHUB_TOKEN` **cannot** write to it — no workflow can, whatever permissions
-it declares. The `wiki` job therefore looks for a secret named `WIKI_TOKEN`
-and skips itself, with a notice, when it is absent.
-
-To enable it:
-
-1. Create a fine-grained personal access token on the repository, with
-   `Contents: read and write` — that permission covers the wiki repository.
-2. Add it as a repository secret named `WIKI_TOKEN`.
-   `gh secret set WIKI_TOKEN --repo rcoscali/md2pdf`
-3. Run the `docs` workflow once; the wiki is then up to date.
-
-**The wiki must exist first.** GitHub creates `<repo>.wiki.git` only once a
-first page has been created through the web interface at
-<https://github.com/rcoscali/md2pdf/wiki>. Until then the clone fails with
-"Repository not found", whatever the token grants. Creating that page by hand,
-once, is the only way.
-
-## What the workflow checks
-
-Two things a renderer gets wrong silently, and which are therefore asserted on
-every run: the PDF must stay a full-length A4 document (a broken render still
-produces a valid PDF, only a shorter one), and its text must contain no
-`base64` — a data URI there means a fenced block was rendered instead of being
-kept as code, which is
-[issue #12](https://github.com/rcoscali/md2pdf/issues/12).
-
 ## What the workflow does not do
 
 - **It does not delete a page.** A file removed from `docs/manual/` stays in the
